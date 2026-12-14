@@ -1,0 +1,10 @@
+node_modules/
+source/node_modules/
+source/dist/
+data.json
+.env
+.env.local
+.DS_Store
+
+# Local notes for Claude Code (personal details, keep out of the public repo)
+CLAUDE.md
