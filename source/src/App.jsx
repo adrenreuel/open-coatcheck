@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Toast } from '@/components/ui/sonner-lite'
 import PanZoom from '@/components/PanZoom'
 import { cn } from '@/lib/utils'
-import { useStore, putBag, delBag, checkoutBag, undoCheckout } from '@/lib/store'
+import { useStore, putBag, delBag, checkoutBag, undoCheckout, signIn } from '@/lib/store'
 
 const Room3D = lazy(() => import('@/components/Room3D'))
 const hasWebGL = (() => {
@@ -60,7 +60,7 @@ const ago = (at) => {
 const longName = (id) => (/^[A-L]\d$/.test(id) ? 'Shelf ' + id : zname(id))
 
 export default function App() {
-  const { bags, layout, history, offline } = useStore()
+  const { bags, layout, history, offline, auth } = useStore()
   const [screen, setScreen] = useState('home') // home | map | room
   const [mode, setMode] = useState('drop') // drop | find
   const [tag, setTag] = useState('')
@@ -133,6 +133,9 @@ export default function App() {
     if (rec) setFound(rec)
     done.catch(() => notify('Could not update. Try again.'))
   }
+
+  if (auth === 'checking') return <div className="min-h-full" />
+  if (auth === 'needed') return <SignIn offline={offline} />
 
   return (
     <div className="flex min-h-full flex-col">
@@ -319,6 +322,44 @@ function Home({ total, offline, onDrop, onFind, onAll, onHistory }) {
       </Button>
       {offline && <span className="text-sm font-medium text-destructive">Offline</span>}
     </div>
+  )
+}
+
+// Staff passcode screen, shown when the app is online and this iPad is not signed in yet.
+function SignIn({ offline }) {
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  async function submit(e) {
+    e.preventDefault()
+    if (!code || busy) return
+    setBusy(true)
+    setErr('')
+    const msg = await signIn(code)
+    setBusy(false)
+    if (msg) { setErr(msg); setCode('') }
+  }
+  return (
+    <form onSubmit={submit} className="flex min-h-full flex-col items-center justify-center gap-5 p-6">
+      <ShoppingBag className="h-14 w-14 text-[#ff5a1f]" strokeWidth={2} />
+      <div className="text-center">
+        <h1 className="text-3xl font-bold tracking-tight">Bag check</h1>
+        <p className="mt-1 text-muted-foreground">Enter the staff passcode</p>
+      </div>
+      <input
+        type="password"
+        autoComplete="current-password"
+        autoFocus
+        value={code}
+        onChange={(e) => { setCode(e.target.value); setErr('') }}
+        aria-label="Passcode"
+        className="h-14 w-full max-w-[300px] rounded-xl bg-secondary px-4 text-center text-xl tracking-widest outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      />
+      <Button type="submit" size="xl" className="w-full max-w-[300px] rounded-xl text-lg" disabled={!code || busy}>
+        {busy ? 'Signing in' : 'Sign in'}
+      </Button>
+      <p className="h-5 text-sm font-medium text-destructive">{err || (offline ? 'Offline' : '')}</p>
+    </form>
   )
 }
 
