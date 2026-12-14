@@ -348,6 +348,7 @@ function SignIn({ offline }) {
       </div>
       <input
         type="password"
+        inputMode="numeric"
         autoComplete="current-password"
         autoFocus
         value={code}
