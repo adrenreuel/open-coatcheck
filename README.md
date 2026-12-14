@@ -1,4 +1,4 @@
-# Bag check (local server)
+# Open Coatcheck
 
 Runs the bag check app on one computer so every iPad on the same wifi shares the same list of bags.
 The app is built with React and shadcn/ui components. It is already built in `public/`, so you only need Node to run it.

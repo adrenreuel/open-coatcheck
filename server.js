@@ -8,7 +8,7 @@ const os = require('os');
 const PORT = process.env.PORT || 8080;
 const DATA = path.join(__dirname, 'data.json');
 const PUBLIC = path.join(__dirname, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
 
 let state = { bags: {}, layout: { cols: 7, rows: 6, big: 3 }, history: [] };
 const HISTORY_MAX = 2000;

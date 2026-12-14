@@ -343,7 +343,7 @@ function SignIn({ offline }) {
     <form onSubmit={submit} className="flex min-h-full flex-col items-center justify-center gap-5 p-6">
       <ShoppingBag className="h-14 w-14 text-[#ff5a1f]" strokeWidth={2} />
       <div className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight">Bag check</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Open Coatcheck</h1>
         <p className="mt-1 text-muted-foreground">Enter the staff passcode</p>
       </div>
       <input
